@@ -14,6 +14,6 @@ skilltrace scan . --max-tokens 6000 --strict --json
 <div dir="rtl">
 
 - بدون وابستگی خارجی (Node.js 18+ ESM + `.d.ts`)
-- [دموی تعاملی آنلاین](https://mrzroot.github.io/skilltrace/) · مجوز MIT
+- [دموی تعاملی آنلاین](https://mrzroot.github.io/skilltrace/?lang=fa) · مجوز MIT
 
 </div>

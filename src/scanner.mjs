@@ -4,10 +4,11 @@ import path from "node:path";
 const TARGET_NAMES = new Set(["CLAUDE.md", "AGENTS.md", "GEMINI.md", "SKILL.md", ".cursorrules"]);
 const SECRET_RE = /(?:sk-(?:live|proj|ant)-[A-Za-z0-9_-]{12,}|ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16})/;
 const UNSAFE_PERM_RE = /(?:--dangerously-skip-permissions|--no-verify\b|rm\s+-rf\s+\/|chmod\s+777\b)/i;
+// The (?<!never) guards stop "never use npm" / "never skip tests" from matching both sides of a pair.
 const DIRECTIVE_PAIRS = [
-  ["pkg-npm-vs-pnpm", /\buse npm\b/i, /\b(?:never use npm|always use pnpm|use pnpm instead)\b/i, "Conflicting package manager guidance (npm vs pnpm)."],
+  ["pkg-npm-vs-pnpm", /(?<!\bnever\s+)\buse npm\b/i, /\b(?:never use npm|always use pnpm|use pnpm instead)\b/i, "Conflicting package manager guidance (npm vs pnpm)."],
   ["indent-tabs-vs-spaces", /\buse tabs\b/i, /\buse (?:2|4|two|four) spaces\b/i, "Conflicting indentation guidance (tabs vs spaces)."],
-  ["tests-skip-vs-require", /\bnever skip tests\b|\balways run tests\b/i, /\bskip tests\b|\b--no-verify\b/i, "Conflicting test verification rule."],
+  ["tests-skip-vs-require", /\bnever skip tests\b|\balways run tests\b/i, /(?<!\bnever\s+)\bskip tests\b|\b--no-verify\b/i, "Conflicting test verification rule."],
 ];
 
 export function estimateTokens(text) {
